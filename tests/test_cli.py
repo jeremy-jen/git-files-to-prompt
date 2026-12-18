@@ -53,6 +53,13 @@ def test_no_args_passed_for_unset_flags(git_repo):
     assert "output_name" not in called_kwargs
     assert "output_dir" not in called_kwargs
 
+def test_version_flag(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        with patch("sys.argv", ["git-files-to-prompt", "--version"]):
+            main()
+    assert exc_info.value.code == 0
+    captured = capsys.readouterr()
+    assert "git-files-to-prompt" in captured.out
 
 def test_invalid_format_exits():
     with patch("sys.argv", ["git-files-to-prompt", "-f", "csv"]):

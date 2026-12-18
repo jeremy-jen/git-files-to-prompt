@@ -48,7 +48,7 @@ def files_to_prompt(
         try:
             with open(full_path, "r") as f:
                 content = f.read()
-        except UnicodeDecodeError:
+        except (UnicodeDecodeError, FileNotFoundError):
             continue
 
         if output_ext == "xml":
